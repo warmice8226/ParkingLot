@@ -7,14 +7,22 @@ import lombok.extern.log4j.Log4j2;
 import java.sql.Connection;
 
 @Log4j2
-public enum TestDataService {
-    INSTANCE;
+public class TestDataService {
+    //싱글톤 작업.
+    private static TestDataService INSTANCE;
+
+    private TestDataService() {
+    }
+
+    public static TestDataService getINSTANCE() {
+        if (INSTANCE == null) {
+            INSTANCE = new TestDataService();
+        }
+        return INSTANCE;
+    }
 
     private TestDataDAO dao;
 
-    TestDataService() {
-        dao = new TestDataDAO();
-    }
 
 
 

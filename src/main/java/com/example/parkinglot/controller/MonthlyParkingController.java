@@ -23,7 +23,7 @@ import java.util.List;
 @WebServlet("/monthly/*")
 public class MonthlyParkingController extends HttpServlet {
 
-    private final MonthlyParkingService monthlyParkingService = MonthlyParkingService.INSTANCE;
+    private final MonthlyParkingService monthlyParkingService = MonthlyParkingService.getINSTANCE();
 
 
     @Override

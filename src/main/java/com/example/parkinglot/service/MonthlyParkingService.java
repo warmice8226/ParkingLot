@@ -13,10 +13,20 @@ import java.util.List;
 // - 회원 CRUD 비즈니스 로직 처리
 // 싱글톤 패턴 적용
 
-public enum MonthlyParkingService {
-    INSTANCE;
+public class MonthlyParkingService {
+    private static MonthlyParkingService INSTANCE;
 
-    private final MonthlyParkingDAO monthlyParkingDAO;
+    private MonthlyParkingService() {
+    }
+
+    public static MonthlyParkingService getINSTANCE() {
+        if (INSTANCE == null) {
+            INSTANCE = new MonthlyParkingService();
+        }
+        return INSTANCE;
+    }
+
+    private final MonthlyParkingDAO monthlyParkingDAO = new MonthlyParkingDAO();
 
     // 허용된 정렬 컬럼 whitelist (SQL Injection 방지)
     // JSP/Controller 에서 넘어온 값이 이 목록에 없으면 기본값(begin_date)으로 대체
@@ -25,10 +35,6 @@ public enum MonthlyParkingService {
     );
     public static final int DEFAULT_PAGE_SIZE = 10; // 기본 페이지당 표시 건수
 
-
-    MonthlyParkingService() {
-        this.monthlyParkingDAO = new MonthlyParkingDAO();
-    }
 
     // 정렬 컬럼 whitelist 검증: 허용 목록에 없으면 기본값 반환
     private String sanitizeSortColumn(String sortColumn) {

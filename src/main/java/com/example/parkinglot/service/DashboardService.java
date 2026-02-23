@@ -14,8 +14,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Log4j2
-public enum DashboardService {
-    INSTANCE;
+public class DashboardService {
+    private static DashboardService INSTANCE;
+
+    private DashboardService() {
+    }
+
+    public static DashboardService getINSTANCE() {
+        if (INSTANCE == null) {
+            INSTANCE = new DashboardService();
+        }
+        return INSTANCE;
+    }
 
     private final CarInfoDAO carInfoDAO = new CarInfoDAO();
     private final DiscountInfoDAO discountInfoDAO = new DiscountInfoDAO();
@@ -24,8 +34,6 @@ public enum DashboardService {
     private final MonthlyParkingDAO monthlyParkingDAO = new MonthlyParkingDAO();
     private final PayLogsDAO payLogsDAO = new PayLogsDAO();
 
-    DashboardService() {
-    }
 
 
     public int getCurrentParkingCount() {

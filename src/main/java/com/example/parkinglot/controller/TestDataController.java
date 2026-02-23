@@ -19,7 +19,7 @@ import java.util.Map;
 @WebServlet(name = "TestDataController", urlPatterns = {"/test/*"})
 public class TestDataController extends HttpServlet {
 
-    private final TestDataService service = TestDataService.INSTANCE;
+    private final TestDataService service = TestDataService.getINSTANCE();
     private final Gson gson = new Gson();
 
     @Override

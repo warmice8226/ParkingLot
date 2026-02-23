@@ -20,7 +20,6 @@ public class AuthService {
     private static AuthService INSTANCE;
 
     private AuthService() {
-
     }
 
     public static AuthService getINSTANCE() {

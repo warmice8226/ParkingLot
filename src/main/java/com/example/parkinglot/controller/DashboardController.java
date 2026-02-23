@@ -22,7 +22,7 @@ import java.util.List;
 @WebServlet(name = "DashboardController", value = "/dashboard/*")
 public class DashboardController extends HttpServlet {
 
-    private final DashboardService dashboardService = DashboardService.INSTANCE;
+    private final DashboardService dashboardService = DashboardService.getINSTANCE();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
