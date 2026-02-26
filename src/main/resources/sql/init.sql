@@ -47,6 +47,15 @@ CREATE TABLE if not exists discount_info
     kind enum ('normal', 'light','disabled','monthly','turn'), # 할인 정보 통합해서 관리하기
     CONSTRAINT fk_car_discount FOREIGN KEY (id) REFERENCES car_info (id)
 ) COMMENT ='차량별 할인 대상 정보';
+drop table discount_info;
+-- 4. 할인정보: 차량별 할인 대상 여부 (순화된 표현 반영) 구버전.*/
+CREATE TABLE if not exists discount_info
+(
+    id                     INT PRIMARY KEY COMMENT 'PK: car_info의 id와 매칭',
+    is_disability_discount boolean  default false COMMENT '장애인 할인 대상 ("True"|"False")',
+    is_compact_car         boolean  default false COMMENT '경차 여부 ("True"|"False")',
+    CONSTRAINT fk_car_discount FOREIGN KEY (id) REFERENCES car_info (id)
+) COMMENT ='차량별 할인 대상 정보';
 
 -- 5. 비용 정보: 요금 계산을 위한 정책 설정 */
 CREATE TABLE if not exists fee_policy
