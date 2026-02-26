@@ -183,26 +183,6 @@
                             </div>
                         </div>
 
-                        <!-- 로그인 상태 기억할것인지 체크박스 -->
-                        <div class="login-keep-wrap" id="login_keep_wrap">
-                            <div
-                                    class="keep-check"
-                                    id="keep"
-                                    role="checkbox"
-                                    aria-checked="false"
-                            >
-                                <input
-                                        type="checkbox"
-                                        id="remember-me"
-                                        name="remember-me"
-                                        class="input-keep"
-                                        value="true"
-                                />
-                                <label for="remember-me" class="keep-text"
-                                >로그인 상태 유지</label
-                                >
-                            </div>
-                        </div>
 
                         <!-- 오류 메세지 표기 구간 -->
                         <%-- .auth-error-wrap / .alert.alert-error : public.css 섹션 20 공통 스타일 --%>

@@ -13,6 +13,7 @@ import lombok.extern.log4j.Log4j2;
 import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.UUID;
 
@@ -156,22 +157,40 @@ public class AdminController extends HttpServlet {
                     //이후로 로그인 되어 있음을 증명. >> 쿠키와 세션을 이용하기.
 
                     HttpSession session = req.getSession();
-                    session.setAttribute("loginInfo", adminDTO);
+                    session.setAttribute("loginTryInfo", adminDTO);
+                    //여기서 email 정보도 저장해서 보내야함.
+                    //email로 보내야함. auth_token에 등록
+                    String uuid = UUID.randomUUID().toString();
+
+                    log.info("로그인 인증을 위해 uuid를 등록");
+                    authService.addAuthToken(
+                            AuthDTO.builder()
+                                    .id(adminDTO.getId())
+                                    .token(uuid)
+                                    .use("login")
+                                    .build()
+                    );
+                    log.info("로그인을 위해 2차 인증 발송.");
+                    mailService.sendFindEmail(adminDTO.getEmail(), AuthKind.LOGIN,uuid);
+
                     //자동 로그인 첫 처리
-                    if (rememberMe) {
-                        //UUID 생성
-                        String uuid = UUID.randomUUID().toString();
-                        //문자열을 DB에 저장.
-                        adminService.modifyUUID(adminDTO.getId(), uuid);
-
-                        //문자열을 쿠키에 저장.
-                        Cookie rememberCookie = new Cookie("remember-me", uuid);
-                        rememberCookie.setMaxAge(60 * 60 * 24 * 7); // 저장 기간 일주일
-                        rememberCookie.setPath("/");
-
-                        resp.addCookie(rememberCookie); //응답에 쿠키 추가
-                    }
-                    resp.sendRedirect("/dashboard");
+//                    if (rememberMe) {
+//                        //UUID 생성
+//                        String uuid = UUID.randomUUID().toString();
+//                        //문자열을 DB에 저장.
+//                        adminService.modifyUUID(adminDTO.getId(), uuid);
+//
+//                        //문자열을 쿠키에 저장.
+//                        Cookie rememberCookie = new Cookie("remember-me", uuid);
+//                        rememberCookie.setMaxAge(60 * 60 * 24 * 7); // 저장 기간 일주일
+//                        rememberCookie.setPath("/");
+//
+//                        resp.addCookie(rememberCookie); //응답에 쿠키 추가
+//                    }
+//                    resp.sendRedirect("/admin/second");
+                    log.info("메일 발송 후 2차 인증으로 이동.");
+                    //로그인 확인 위치로 이동.
+                    req.getRequestDispatcher("/WEB-INF/web/admin/second-auth.jsp").forward(req,resp);
                 } else {
                     log.info("로그인 실패");
                     req.setAttribute("error", "1");
@@ -180,7 +199,33 @@ public class AdminController extends HttpServlet {
                 }
 
             }
-            case "/admin/findid" -> {
+            case "/admin/second" -> {
+                log.info("2차 인증 보여주나?.");
+                HttpSession session = req.getSession();
+                AdminDTO adminDTO = (AdminDTO) session.getAttribute("loginTryInfo");
+                log.info(adminDTO);
+
+                //현재 세션에 잘 저장된 것을 확인함.
+                //이제... 내가 otp를 보낸걸 확인해야 하니까? 그걸 이용해보자.
+
+                String code = req.getParameter("auth-code");
+                log.info("code : {}",code);
+
+                //이제 이걸 아이디로 uuid를 찾아와야하니까?
+                AuthDTO authDTO = authService.findAuthInfoById(adminDTO.getId());
+
+                String saveCode = authDTO.getToken().split("-")[0];
+                if (!code.equals(saveCode)){
+                    //만약 두개가 다를 경우 튕겨내...기?
+                    resp.sendRedirect("/");
+
+                }
+                //인증정보 일치 확인 -> 대시보드로 이동.
+                session.setAttribute("loginInfo", adminDTO);
+                resp.sendRedirect("/dashboard");
+            }
+
+                case "/admin/findid" -> {
                 log.info("아이디 찾기를 위해 들어온 위치.");
 
                 String email = req.getParameter("find_id_email");

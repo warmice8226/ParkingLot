@@ -94,4 +94,16 @@ public class AuthService {
     public void useUUID(String uuid) {
         authDAO.updateUse(uuid);
     }
+
+    public AuthDTO findAuthInfoById(String id) {
+        AuthDTO authDTO = null;
+
+        AuthVO authVO = authDAO.selectById(id);
+
+        if (authVO != null){
+            authDTO = modelMapper.map(authVO, AuthDTO.class);
+        }
+        return authDTO;
+
+    }
 }

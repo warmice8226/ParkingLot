@@ -1,7 +1,6 @@
 package com.example.parkinglot.dao;
 
 import com.example.parkinglot.util.ConnectionUtil;
-import com.example.parkinglot.vo.AdminVO;
 import com.example.parkinglot.vo.AuthVO;
 import lombok.Cleanup;
 
@@ -81,5 +80,35 @@ public class AuthDAO {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public AuthVO selectById(String id) {
+        AuthVO authVO = null;
+        String sql = "update auth_token set is_can_use = ? where id = ? order by register_time desc limit 1";
+
+        try {
+            //connection 연결해서 아이디 값 찾아오기
+            @Cleanup Connection connection = ConnectionUtil.INSTANCE.getConnection();
+            @Cleanup PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, id);
+
+            @Cleanup ResultSet resultSet = preparedStatement.executeQuery();
+
+            if (resultSet.next()) {
+                authVO = AuthVO.builder()
+                        .token(resultSet.getString("token"))
+                        .id(id)
+                        .use(resultSet.getString("use"))
+                        .registerTime(resultSet.getTimestamp("register_time").toLocalDateTime())
+                        .expiryTime(resultSet.getObject("expiry_time", LocalDateTime.class))
+                        .isCanUse(resultSet.getBoolean("is_can_use"))
+                        .build();
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return authVO;
     }
 }

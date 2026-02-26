@@ -4,7 +4,8 @@ public enum AuthKind {
     SIGNUP,
     FINDID,
     FINDPW,
-    UPGRADE;
+    UPGRADE,
+    LOGIN;
 
     private final String DOMAIN_PATH = "http://localhost:8081";
     private final String AUTHENTICATION_PATH = DOMAIN_PATH + "/authentication/signup";
@@ -19,6 +20,7 @@ public enum AuthKind {
             case FINDID -> "findPw";
             case UPGRADE -> "upgrade";
             case FINDPW -> "findPw";
+            case LOGIN -> "login";
         };
     }
 
@@ -29,14 +31,17 @@ public enum AuthKind {
             case FINDID -> "[Parking Lot]아이디 찾기 확인 메일입니다.";
             case FINDPW -> "[Parking Lot]비밀번호 찾기 확인 메일입니다.";
             case UPGRADE -> "[Parking Lot]관리자 등급 상향 요청 메일입니다.";
+            case LOGIN -> "[Parking Lot]로그인 2차 인증 메일입니다.";
         };
 
     }
 
     //권한과 상관없이 이용할 수 있는 기능은 이곳으로.
-    public String getFindContext(String word) {
+    public String getSingeContext(String word) {
+
 
         String findIdWord = "찾으시는 ID는 "+ word + "입니다.";
+        String loginWord = "로그인 인증 번호는 "+ word.split("-")[0] + "입니다.";
         String findPwWord = "새로운 비밀번호로 변경하려면 아래 url클릭해주세요. <br>" +
                 "<a href= \"" + CHANGE_PW + "?uuid=" + word + "\"> 비밀번호 바꾸기 </a>";
 
@@ -44,6 +49,7 @@ public enum AuthKind {
             case SIGNUP -> null;
             case FINDID -> findIdWord; //id 바로 표시
             case FINDPW -> findPwWord; //uuid 보내기
+            case LOGIN -> loginWord; //uuid 일부 보내기
             case UPGRADE -> null;
         };
     }
@@ -65,6 +71,7 @@ public enum AuthKind {
             case FINDID -> null;
             case FINDPW -> null;
             case UPGRADE -> upgradeWord;
+            case LOGIN -> null;
         };
     }
 

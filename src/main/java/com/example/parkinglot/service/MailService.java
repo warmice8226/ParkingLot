@@ -48,7 +48,7 @@ public class MailService {
         }
     }
 
-    //signUp, findPw, upgrade
+    //signUp, upgrade
 
     public boolean sendAuthEmail(String to, AuthKind kind, AdminDTO adminDTO, String uuid) {
         boolean result = false;
@@ -89,6 +89,7 @@ public class MailService {
         return result;
     }
 
+    //login, findId, findPw
     public boolean sendFindEmail(String to, AuthKind kind, String uuid) {
         boolean result = false;
 
@@ -113,7 +114,7 @@ public class MailService {
             message.setFrom(new InternetAddress(user));
             message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
             message.setSubject(kind.getSubject());
-            message.setContent(kind.getFindContext(uuid),"text/html; charset=UTF-8");
+            message.setContent(kind.getSingeContext(uuid),"text/html; charset=UTF-8");
 
 
             Transport.send(message);

@@ -99,12 +99,13 @@ create table if not exists auth_token
 #     토큰, 유저아이디, 용도, 신청시간, 만료시간, 사용여부
     `token`         char(36) primary key comment 'uuid를 받아서 사용.', #어차피 얘가 uuid임.
     `id`            varchar(20) not null comment '신청자의 아이디',
-    `use`           enum ('signUp','findPw','upgrade') comment '회원가입용, 비번찾기용, 등급업',
+    `use`           enum ('signUp','findPw','upgrade','login') comment '회원가입용, 비번찾기용, 등급업, 로그인',
     `register_time` datetime    not null comment '신청시간',
     `expiry_time`   datetime    not null comment '만료시간',
     `is_can_use`    boolean default true comment '사용 가능 여부',
     CONSTRAINT fk_admin_id FOREIGN KEY (id) REFERENCES admin (id)
 );
+drop table auth_token;
 
 create table if not exists pay_logs
 (
